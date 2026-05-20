@@ -1,0 +1,61 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencias
+node_modules/
+
+# Build outputs
+dist/
+release/
+out/
+build/
+*.dmg
+*.dmg.blockmap
+*.zip
+*.zip.blockmap
+*.exe
+*.AppImage
+*.deb
+*.snap
+builder-debug.yml
+builder-effective-config.yaml
+
+# Modelos y binarios pesados (se distribuyen via GitHub Releases)
+resources/models/
+resources/bin/
+resources/lib/
+*.gguf
+*.dylib
+*.so
+*.dll
+
+# Entornos y secretos locales
+.env
+.env.*
+!.env.example
+luna-secrets.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Caches
+.cache/
+.parcel-cache/
+.angular/
+.turbo/
+
+# Datos exportados
+*.csv
+*.sqlite
+*.db

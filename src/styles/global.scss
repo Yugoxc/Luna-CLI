@@ -1,0 +1,56 @@
+:root {
+  --accent:        #7C3AED;
+  --accent-hover:  #6D28D9;
+  --accent-subtle: rgba(124, 58, 237, 0.15);
+  --bg-primary:    #0B0B0F;
+  --bg-secondary:  #111118;
+  --bg-card:       rgba(17, 17, 24, 0.9);
+  --bg-glass:      rgba(11, 11, 15, 0.85);
+  --text-primary:  #E5E7EB;
+  --text-dim:      #6B7280;
+  --border:        rgba(255, 255, 255, 0.06);
+  --tabs-height:   40px;
+  --bridge-height: 44px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+app-root {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+* { -webkit-user-drag: none; }
+
+input, textarea {
+  user-select: text;
+  -webkit-user-drag: auto;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  &:hover { background: rgba(255,255,255,0.2); }
+}
+
+/* Utility */
+.no-drag { -webkit-app-region: no-drag; }
+.drag    { -webkit-app-region: drag; }

@@ -1,0 +1,84 @@
+{
+  "name": "luna-cli",
+  "version": "1.0.0",
+  "description": "Terminal moderna con asistente IA local (Qwen 2.5-Coder) y soporte multi-proveedor (Anthropic, OpenAI, DeepSeek). Traduce lenguaje natural a comandos shell sin enviar datos a la nube.",
+  "main": "dist/main/index.js",
+  "type": "module",
+  "author": "Diego Espinoza",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/yugoxc/Luna-CLI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yugoxc/Luna-CLI.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:main": "node scripts/build.mjs --main-only",
+    "build:renderer": "node scripts/build.mjs --renderer-only",
+    "start": "electron dist/main/index.js",
+    "dev": "LUNA_DEV=1 npm run build && electron dist/main/index.js",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:linux": "npm run build && electron-builder --linux"
+  },
+  "dependencies": {
+    "@angular/common": "^18.2.0",
+    "@angular/compiler": "^18.2.0",
+    "@angular/core": "^18.2.0",
+    "@angular/forms": "^18.2.0",
+    "@angular/platform-browser": "^18.2.0",
+    "@angular/platform-browser-dynamic": "^18.2.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-search": "^0.15.0",
+    "@xterm/addon-webgl": "^0.18.0",
+    "@xterm/xterm": "^5.5.0",
+    "node-pty": "^1.0.0",
+    "rxjs": "^7.8.1",
+    "zone.js": "^0.14.10"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "^18.2.0",
+    "@ngtools/webpack": "^18.2.0",
+    "@types/node": "^20.14.0",
+    "css-loader": "^7.1.2",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0",
+    "html-webpack-plugin": "^5.6.0",
+    "sass": "^1.77.0",
+    "sass-loader": "^16.0.0",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "~5.5.0",
+    "webpack": "^5.94.0"
+  },
+  "build": {
+    "appId": "cl.euphony.luna-cli",
+    "productName": "Luna CLI",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "."
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] }
+      ]
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Development"
+    }
+  }
+}

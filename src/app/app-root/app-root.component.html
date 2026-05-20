@@ -1,0 +1,30 @@
+<div class="app-root" style="background:#0B0B0F;color:#E5E7EB">
+
+  <!-- Titlebar (drag zone) -->
+  <div class="titlebar drag">
+    <!-- traffic lights space on macOS (14px inset) -->
+    <div class="traffic-lights-spacer"></div>
+    <!-- Tabs -->
+    <app-tab-bar class="no-drag"></app-tab-bar>
+    <!-- Settings button -->
+    <button class="btn-settings no-drag" (click)="openSettings()" title="Ajustes (⌘,)">⚙</button>
+  </div>
+
+  <!-- Terminal area -->
+  <div class="content">
+    <app-start-page *ngIf="(tabs.tabs$ | async)?.length === 0"></app-start-page>
+    <ng-container *ngFor="let tab of tabs.tabs$ | async">
+      <app-terminal
+        [sessionId]="tab.id"
+        [hidden]="tab.id !== (tabs.activeTab$ | async)?.id"
+      ></app-terminal>
+    </ng-container>
+  </div>
+
+  <!-- Bridge panel -->
+  <app-bridge-panel></app-bridge-panel>
+
+  <!-- Settings modal -->
+  <app-settings-modal *ngIf="settingsOpen" (close)="closeSettings()"></app-settings-modal>
+
+</div>

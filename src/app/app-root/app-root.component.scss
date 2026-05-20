@@ -1,0 +1,46 @@
+.app-root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg-primary);
+    overflow: hidden;
+}
+
+.titlebar {
+    display: flex;
+    align-items: center;
+    height: var(--tabs-height);
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    -webkit-app-region: drag;
+}
+
+.traffic-lights-spacer {
+    width: 78px; /* space for macOS traffic lights */
+    flex-shrink: 0;
+}
+
+.btn-settings {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    width: 36px;
+    height: var(--tabs-height);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.1s;
+    -webkit-app-region: no-drag;
+    &:hover { color: var(--text-primary); }
+}
+
+.content {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
